@@ -1,49 +1,59 @@
-import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
-import { UserAvatar, getNameEffectClass } from './Cosmetics';
+import { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+import { UserAvatar, getNameEffectClass } from "./Cosmetics";
+import { useTheme } from "../context/ThemeContext";
 
 const LUMIE_LOGO =
-  'https://lh3.googleusercontent.com/aida-public/AB6AXuA1IzsJu_gKsRjbtTlHlwDtZ3n3eE-1GctfyD0_QCU8PQWG2ZW5zq7Ne51n6EC4aj6_R1T-dnLESNbhA_8zOWYKJJ6bwV-4aExxIcQL6KmzdWTj6x35stz9mT783O8mkYlWXJsufKao5kexr07Y0d9Rk_9X_BxELctMJlNk5z9yArNNZggbX4bJl4RbZii1yL0-Vb1iYV5gWJNyCldNuq-Z-W1n9MIWX15m9i5IcIOzfR71AnjXe2nnrA';
+  "https://lh3.googleusercontent.com/aida-public/AB6AXuA1IzsJu_gKsRjbtTlHlwDtZ3n3eE-1GctfyD0_QCU8PQWG2ZW5zq7Ne51n6EC4aj6_R1T-dnLESNbhA_8zOWYKJJ6bwV-4aExxIcQL6KmzdWTj6x35stz9mT783O8mkYlWXJsufKao5kexr07Y0d9Rk_9X_BxELctMJlNk5z9yArNNZggbX4bJl4RbZii1yL0-Vb1iYV5gWJNyCldNuq-Z-W1n9MIWX15m9i5IcIOzfR71AnjXe2nnrA";
 
 export default function Navbar() {
   const { user, logout } = useAuth();
-  const [search, setSearch] = useState('');
+  const { theme, toggleTheme } = useTheme();
+  const [search, setSearch] = useState("");
   const navigate = useNavigate();
   const location = useLocation();
 
   const handleSearch = (e) => {
     e.preventDefault();
-    navigate(search.trim() ? `/library?search=${encodeURIComponent(search.trim())}` : '/library');
+    navigate(
+      search.trim()
+        ? `/library?search=${encodeURIComponent(search.trim())}`
+        : "/library",
+    );
   };
 
   const navLinkClass = (path) =>
     location.pathname === path
-      ? 'text-primary border-b-2 border-primary font-bold pb-1 transition-colors duration-200'
-      : 'text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200';
+      ? "text-primary border-b-2 border-primary font-bold pb-1 transition-colors duration-200"
+      : "text-on-surface-variant font-medium hover:text-secondary transition-colors duration-200";
 
   return (
-    <header className="bg-surface/85 text-primary top-0 sticky backdrop-blur-md border-b border-outline-variant/30 shadow-sm z-50">
+    <header className="glass-panel border-x-0 border-t-0 text-primary top-0 sticky z-50">
       <div className="flex justify-between items-center w-full px-6 py-4 max-w-container-max mx-auto">
         <div className="flex items-center gap-6">
           <Link
             to="/"
             className="flex items-center gap-2 font-headline-md text-headline-md font-bold text-primary tracking-tight"
           >
-            <img alt="Lumie Logo" className="w-8 h-8 object-contain" src={LUMIE_LOGO} />
+            <img
+              alt="Lumie Logo"
+              className="w-8 h-8 object-contain"
+              src={LUMIE_LOGO}
+            />
             <span>Lumie</span>
           </Link>
           <nav className="hidden md:flex gap-5">
-            <Link to="/" className={navLinkClass('/')}>
+            <Link to="/" className={navLinkClass("/")}>
               Home
             </Link>
-            <Link to="/library" className={navLinkClass('/library')}>
+            <Link to="/library" className={navLinkClass("/library")}>
               Thư viện
             </Link>
-            <Link to="/bookshelf" className={navLinkClass('/bookshelf')}>
+            <Link to="/bookshelf" className={navLinkClass("/bookshelf")}>
               Tủ sách
             </Link>
-            <Link to="/studio" className={navLinkClass('/studio')}>
+            <Link to="/studio" className={navLinkClass("/studio")}>
               Đăng truyện
             </Link>
           </nav>
@@ -63,13 +73,30 @@ export default function Navbar() {
             />
           </form>
 
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title={
+              theme === "dark"
+                ? "Chuyển sang giao diện Sáng"
+                : "Chuyển sang giao diện Tối"
+            }
+            className="p-2 rounded-lg border border-outline-variant/50 bg-surface-container/60 text-primary hover:bg-primary hover:text-on-primary transition-colors flex items-center justify-center"
+          >
+            <span className="material-symbols-outlined text-[20px]">
+              {theme === "dark" ? "light_mode" : "dark_mode"}
+            </span>
+          </button>
+
           {user ? (
             <div className="flex items-center gap-3">
               <Link
                 to="/studio"
                 className="bg-primary/15 text-primary border border-primary/40 px-3 py-1.5 rounded-lg font-ui-small hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-1"
               >
-                <span className="material-symbols-outlined text-[18px]">edit_square</span>
+                <span className="material-symbols-outlined text-[18px]">
+                  edit_square
+                </span>
                 <span className="hidden sm:inline">Studio</span>
               </Link>
               <Link
@@ -80,7 +107,7 @@ export default function Navbar() {
                 <UserAvatar user={user} size="sm" />
                 <span
                   className={`text-ui-small font-medium hidden md:inline ${
-                    getNameEffectClass(user.name_effect) || 'text-on-surface'
+                    getNameEffectClass(user.name_effect) || "text-on-surface"
                   }`}
                 >
                   {user.display_name || user.username}
