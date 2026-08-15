@@ -2,16 +2,92 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Bảng màu Chế độ Tối */
+:root,
+html.dark {
+  --lumie-bg: 11 16 36;
+  --lumie-surface: 15 22 44;
+  --lumie-surface-container: 19 28 54;
+  --lumie-surface-low: 14 20 40;
+  --lumie-surface-high: 28 39 74;
+  --lumie-surface-bright: 42 55 96;
+  --lumie-on-surface: 228 225 237;
+  --lumie-on-surface-variant: 190 196 222;
+  --lumie-primary: 192 193 255;
+  --lumie-on-primary: 16 0 169;
+  --lumie-secondary: 185 200 222;
+  --lumie-secondary-container: 57 72 90;
+  --lumie-on-secondary-container: 212 228 250;
+  --lumie-secondary-fixed: 212 228 250;
+  --lumie-tertiary: 255 183 131;
+  --lumie-on-tertiary: 79 37 0;
+  --lumie-outline: 144 143 160;
+  --lumie-outline-variant: 70 76 108;
+  --lumie-error: 255 180 171;
+  --lumie-on-error: 105 0 5;
+  --lumie-error-container: 147 0 10;
+  --lumie-on-error-container: 255 218 214;
+}
+
+/* Bảng màu Chế độ Sáng */
+html.light {
+  --lumie-bg: 219 234 254;
+  --lumie-surface: 255 255 255;
+  --lumie-surface-container: 255 255 255;
+  --lumie-surface-low: 241 245 249;
+  --lumie-surface-high: 224 242 254;
+  --lumie-surface-bright: 207 232 252;
+  --lumie-on-surface: 15 23 42;
+  --lumie-on-surface-variant: 71 85 105;
+  --lumie-primary: 67 56 202;
+  --lumie-on-primary: 255 255 255;
+  --lumie-secondary: 2 132 199;
+  --lumie-secondary-container: 224 242 254;
+  --lumie-on-secondary-container: 3 105 161;
+  --lumie-secondary-fixed: 3 105 161;
+  --lumie-tertiary: 217 119 6;
+  --lumie-on-tertiary: 255 255 255;
+  --lumie-outline: 100 116 139;
+  --lumie-outline-variant: 148 163 184;
+  --lumie-error: 220 38 38;
+  --lumie-on-error: 255 255 255;
+  --lumie-error-container: 254 226 226;
+  --lumie-on-error-container: 153 27 27;
+}
+
 .glass-panel {
-  background: rgba(31, 31, 39, 0.7);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(15, 22, 44, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(192, 193, 255, 0.18);
+  box-shadow: 0 20px 45px -12px rgba(4, 7, 20, 0.55);
+}
+
+html.light .glass-panel {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  box-shadow: 0 18px 40px -12px rgba(15, 45, 95, 0.16);
+}
+
+.book-card-hover {
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .book-card-hover:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 20px 35px -10px rgba(0, 0, 0, 0.35);
+}
+
+/* Scroll-triggered 3D Reveal */
+.reveal-3d {
+  opacity: 0;
+  transform: perspective(1000px) translateY(32px) rotateX(8deg) scale(0.97);
+  transition: opacity 0.6s ease-out, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-3d.is-visible {
+  opacity: 1;
+  transform: perspective(1000px) translateY(0) rotateX(0deg) scale(1);
 }
 
 /* Định dạng nội dung chương & ảnh minh họa khi đọc */
@@ -39,7 +115,7 @@
   margin-bottom: 0.75em;
 }
 
-/* Hiệu ứng Cosmetic kiểu Discord */
+/* Hiệu ứng Cosmetic */
 @keyframes lumie-fall {
   0% {
     transform: translateY(-10%) translateX(0px) rotate(0deg);

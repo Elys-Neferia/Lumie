@@ -1,0 +1,13 @@
+# Không đẩy thư viện
+node_modules/
+
+# Không đẩy file chứa mật khẩu, JWT secret
+.env
+**/.env
+
+# Không đẩy ảnh test upload lên
+backend/uploads/
+
+# File hệ thống
+.DS_Store
+Thumbs.db
