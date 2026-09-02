@@ -84,13 +84,7 @@ export default function HomePage() {
               <img
                 className="w-60 aspect-[2/3] object-cover rounded-lg shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500 border border-white/20"
                 alt={featuredNovel?.title || 'Featured cover'}
-                src={
-                  <img
-                className="w-60 aspect-[2/3] object-cover rounded-lg shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-500 border border-white/20"
-                alt={featuredNovel?.title || 'Featured cover'}
                 src={getImageUrl(featuredNovel?.cover_image)}
-              />
-                }
               />
             </div>
           </div>

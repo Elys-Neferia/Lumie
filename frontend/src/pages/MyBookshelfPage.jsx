@@ -200,7 +200,7 @@ export default function MyBookshelfPage() {
                       {item.novel_title}
                     </Link>
                     <p className="text-body-sm text-on-surface truncate">
-                      Đọc tới: <strong>Tập {item.volume_number} - Ch. {item.chapter_number}</strong>: {item.chapter_title}
+                      Đọc tới: <strong>Tập {item.volume_number} - Ch. {item.chapter_number}</strong>{item.chapter_title ? `: ${item.chapter_title}` : ''}
                     </p>
                     <p className="text-[12px] text-on-surface-variant">
                       Cập nhật: {new Date(item.updated_at).toLocaleString('vi-VN')}

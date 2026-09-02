@@ -510,8 +510,7 @@ export default function UserProfilePage() {
                   </span>
                 </div>
                 <p className="text-ui-small text-on-surface-variant mt-1">
-                  @{profileUser.username} • Tham gia từ{' '}
-                  {new Date(profileUser.created_at).toLocaleDateString('vi-VN')}
+                  @{profileUser.username}
                 </p>
               </NameplateBar>
 

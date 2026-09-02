@@ -37,7 +37,7 @@ app.use('/api/novels', novelRoutes);
 app.use('/api/chapters', chapterRoutes);
 app.use('/api/genres', genreRoutes);
 app.use('/api/comments', commentRoutes);
-app.use('/api/user-library', userLibraryRoutes);
+app.use('/api/library', userLibraryRoutes);
 app.use('/api/users', userRoutes);
 app.get('/', (req, res) => {
     res.send('Light Novel API đang chạy!');

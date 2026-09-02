@@ -1,8 +1,9 @@
-import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
-import axiosClient from "../api/axiosClient";
-import ComentSection from "../components/CommentSection";
-import { useAuth } from "../context/AuthContext";
+import { useEffect, useRef, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import axiosClient from '../api/axiosClient';
+import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
+import CommentSection from '../components/CommentSection';
 const THEMES = {
   dark: {
     name: "Tối",
@@ -35,9 +36,21 @@ export default function ReadChapter() {
   const [showSettings, setShowSettings] = useState(false);
 
   // Cấu hình đọc truyện lưu trong localStorage
-  const [theme, setTheme] = useState(
-    () => localStorage.getItem("reader_theme") || "dark",
-  );
+  const { theme: globalTheme } = useTheme();
+
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('reader_theme');
+    return saved === 'sepia' ? 'sepia' : globalTheme;
+  });
+
+  const isFirstRender = useRef(true);
+  useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    setTheme(globalTheme);
+  }, [globalTheme]);
   const [fontSize, setFontSize] = useState(
     () => Number(localStorage.getItem("reader_fontSize")) || 18,
   );
@@ -203,7 +216,7 @@ export default function ReadChapter() {
               Tập {chapter.volume_number}: {chapter.volume_title}
             </p>
             <h1 className="font-headline-lg-mobile md:text-headline-lg font-bold">
-              Chương {chapter.chapter_number}: {chapter.title}
+              Chương {chapter.chapter_number}{chapter.title ? `: ${chapter.title}` : ''}
             </h1>
           </div>
 
