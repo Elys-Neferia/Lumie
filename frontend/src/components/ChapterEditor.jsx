@@ -104,8 +104,8 @@ export default function ChapterEditor({
   const handleSubmit = (e) => {
     e.preventDefault();
     const htmlContent = formatTextToHtml(rawContent);
-    if (!title.trim() || !htmlContent) {
-      alert('Vui lòng nhập tiêu đề và nội dung chương.');
+    if (chapterNumber === '' || chapterNumber === undefined || !htmlContent) {
+      alert('Vui lòng nhập số chương và nội dung chương.');
       return;
     }
     onSave({
@@ -133,11 +133,10 @@ export default function ChapterEditor({
         </div>
         <div className="sm:col-span-3">
           <label className="block text-ui-small text-on-surface-variant mb-1">
-            Tên chương *
+            Tên chương 
           </label>
           <input
             type="text"
-            required
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="vd: Chương 1: Cuộc gặp gỡ định mệnh"

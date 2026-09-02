@@ -56,7 +56,7 @@ router.get('/:id', async (req, res) => {
 router.post('/', authMiddleware, async (req, res) => {
     const { volume_id, title, chapter_number, content } = req.body;
 
-    if (!volume_id || !title || chapter_number === undefined || !content) {
+    if (!volume_id || chapter_number === undefined || !content) {
         return res.status(400).json({ message: 'Vui lòng điền đầy đủ thông tin chương.' });
     }
 
@@ -76,7 +76,7 @@ router.post('/', authMiddleware, async (req, res) => {
 
         const [result] = await db.query(
             'INSERT INTO chapters (volume_id, title, chapter_number, content) VALUES (?, ?, ?, ?)',
-            [volume_id, title, chapter_number, content]
+            [volume_id, title ? title.trim() : '', chapter_number, content]
         );
 
         await db.query('UPDATE novels SET updated_at = CURRENT_TIMESTAMP WHERE id = ?', [vols[0].novel_id]);
@@ -113,7 +113,7 @@ router.put('/:id', authMiddleware, async (req, res) => {
 
         await db.query(
             'UPDATE chapters SET title = ?, chapter_number = ?, content = ? WHERE id = ?',
-            [title, chapter_number, content, chapterId]
+            [title ? title.trim() : '', chapter_number, content, chapterId]
         );
 
         res.json({ message: 'Cập nhật chương thành công!' });

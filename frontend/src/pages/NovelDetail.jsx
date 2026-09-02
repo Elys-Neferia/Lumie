@@ -274,9 +274,6 @@ export default function NovelDetail() {
                               </span>
                             )}
                           </div>
-                          <span className="text-[12px] text-on-surface-variant flex-shrink-0 ml-4">
-                            {new Date(chapter.created_at).toLocaleDateString('vi-VN')}
-                          </span>
                         </Link>
                       ))
                     )}
